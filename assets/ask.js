@@ -7,7 +7,7 @@ const dayName = i => ['اليوم', 'بكرة'][i] || 'يوم ' + riyadh(i).toLo
 const times = d => SHOP.times.filter(t => d || t[1] >= riyadh().getUTCHours() + riyadh().getUTCMinutes() / 60 + SHOP.lead);
 
 /* ---------- the three slanted windows ---------- */
-$('strips').innerHTML = Object.entries(KINDS).map(([k, v]) => `<label class="strip"><input type="radio" name="kind" value="${k}"><img src="${PHOTO(v.photo)}" alt="${v.alt}" loading="lazy"><span>${v.name}</span></label>`).join('');
+$('strips').innerHTML = Object.entries(KINDS).map(([k, v]) => `<label class="strip"><input type="radio" name="kind" value="${k}"><img src="${PHOTO(v.photo)}" alt="${v.alt}" style="object-position:${v.at}" loading="lazy"><span>${v.name}</span></label>`).join('');
 $('strips').addEventListener('change', e => { ask.kind = e.target.value; ask.place = ''; ask.jobs = new Set([...ask.jobs].filter(j => KINDS[ask.kind].jobs.includes(j))); if (!ask.jobs.size) ask.jobs.add(KINDS[ask.kind].jobs[0]); draw(); });
 $('jobs').addEventListener('change', e => { ask.jobs[e.target.checked ? 'add' : 'delete'](e.target.value); draw(true); });
 $('handBtn').addEventListener('click', () => {
