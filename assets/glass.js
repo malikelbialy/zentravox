@@ -75,7 +75,7 @@
     W = pane.clientWidth; H = pane.clientHeight; K = Math.min(devicePixelRatio || 1, 1.75);
     dust.width = W * K; dust.height = H * K; ctx.setTransform(K, 0, 0, K, 0, 0);
     blade = clamp(Math.min(W, H) * .24, 92, 210); grid = new Uint8Array(COLS * ROWS); wiped = 0; last = turn = null;
-    pane.dataset.room = W / H > 1 ? '.28 .43 .43' : '.5 .44 .78';
+    pane.dataset.room = W / H > 1 ? '.28 .43 .43' : '.5 .34 .74';
     // only the part that shows counts: the pane's far edge is cut on the slant of the card
     const wide = W / H > 1;
     for (let q = 0; q < ROWS; q++) for (let c = 0; c < COLS; c++) { const x = (c + .5) / COLS, y = (q + .5) / ROWS; grid[q * COLS + c] = (wide ? x < 1 - .27 * y : y < 1 - .2 * x) ? 1 : 0; }
