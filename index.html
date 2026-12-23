@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className = 'js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>زينترافوكس للنظافة، منازل ومباني ومنشآت</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="تنظيف وتعقيم المنازل والمباني والمنشآت في الرياض. حدد المكان والمساحة والموعد ويوصل طلبك على واتساب.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M0 26L26 0h6L6 32H0z' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="زينترافوكس للنظافة">
+<meta property="og:description" content="شغلنا نظافة كل شي. حدد المكان والمساحة والموعد، ويوصلنا طلبك على واتساب.">
+<meta property="og:url" content="https://malikelbialy.github.io/zentravox/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1613545325268-9265e1609167?w=1200&h=630&q=75&fm=jpg&fit=crop">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Kufam:wght@500;800&family=Playpen+Sans+Arabic:wght@200&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#ask">تخطَّ إلى الطلب</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><b>زينترافوكس</b><span lang="en">ZENTRAVOX</span></a>
+  <nav aria-label="أقسام الموقع"><a href="#kinds">وش ننظف</a><a href="#handover">بعد التشطيب</a></nav>
+  <a class="btn small" href="#ask">اطلب تنظيف</a>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="pane" id="pane">
+    <img src="https://images.unsplash.com/photo-1613545325268-9265e1609167?w=1800&q=78&auto=format&fit=crop" alt="صالة فلة بيضا بشبابيك عالية وكنب فاتح" width="1800" height="1200" fetchpriority="high">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <p class="payoff" id="payoff" aria-live="polite"></p>
+  </div>
+  <i class="band b1"></i><i class="band b2"></i>
+  <div class="hero-copy">
+    <h1>شغلنا نظافة كل شي</h1>
+    <p>منازل ومباني ومنشآت في الرياض. حدد المكان والمساحة والموعد، ويجيك الفريق بمعداته.</p>
+    <a class="btn" href="#ask">اطلب تنظيف</a>
+    <button type="button" class="hint" id="hint">امسح الزجاج</button>
+  </div>
+</section>
+
+<section class="kinds" id="kinds" aria-labelledby="h-kinds">
+  <h2 id="h-kinds">وش ننظف لك؟</h2>
+  <div class="strips" id="strips" role="radiogroup" aria-labelledby="h-kinds"></div>
+  <div class="jobs">
+    <p class="jobs-note" id="jobsNote"></p>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="handover" id="handover" aria-labelledby="h-hand">
+  <img src="https://images.unsplash.com/photo-1762810951632-68c9f197cf33?w=1800&q=78&auto=format&fit=crop" alt="غرفة فاضية بيضا وأرضيتها تعكس الشباك" width="1800" height="1200" loading="lazy">
+  <h2 id="h-hand" data-text="تستلمه يلمع">تستلمه يلمع</h2>
+  <div class="txt">
+    <p>خلّص المقاول وباقي غبار الجبس والصبغ على كل شي؟ ننظف الأرضيات والزجاج والحمامات ونزيل بقايا الدهان، ونسلمك المكان جاهز للسكن.</p>
+    <button type="button" class="btn" id="handBtn">ضيفه لطلبي</button>
+  </div>
+</section>
+
+<section class="ask" id="ask" aria-labelledby="h-ask">
+  <form id="form" novalidate>
+    <h2 id="h-ask">من وين نبدأ؟</h2>
+    <p class="say">
+      عندي <span class="slot" id="s-place"><b></b><select id="place" aria-label="المكان"></select></span>
+      مساحته تقريباً <input class="fill" id="area" inputmode="numeric" value="300" maxlength="5" aria-label="المساحة بالمتر"> متر،
+      وأبغى <a class="pick" id="picked" href="#kinds"></a>.
+      تعالوا <span class="slot" id="s-day"><b></b><select id="day" aria-label="اليوم"></select></span>
+      <span class="slot" id="s-time"><b></b><select id="time" aria-label="الوقت"></select></span>
+      في <span class="slot" id="s-hood"><b></b><select id="hood" aria-label="الحي"></select></span><input class="fill" id="hoodOther" placeholder="اسم الحي" aria-label="اسم الحي" maxlength="24" hidden>.
+      واسمي <input class="fill" id="name" placeholder="اكتبه هنا" aria-label="اسمك" autocomplete="given-name" maxlength="24">.
+    </p>
+    <div class="wiper"><input type="range" id="range" min="0" max="100" value="38" aria-label="المساحة، اسحب للتغيير"><p><span>50 متر</span><span>5000 متر وأكثر</span></p></div>
+    <ul class="errs" id="errs" role="alert"></ul>
+    <div class="go"><p id="sum"></p><button class="btn big" type="submit">راجع الطلب</button></div>
+  </form>
+</section>
+</main>
+
+<footer class="end">
+  <i class="band e1"></i><i class="band e2"></i>
+  <p class="last" lang="en">ZENTRAVOX</p>
+  <div><p>احترافية في التنظيف والتعقيم</p><p><a href="https://wa.me/966509821270"><bdi dir="ltr">+966 50 982 1270</bdi></a></p></div>
+  <p class="demo">نموذج مبدئي جهزه مالك البيلي لزينترافوكس. الخدمات والأحياء تتعدل حسب شغلكم، والصور من Unsplash.</p>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sh"><div>
+  <h2 id="sh">كذا يوصلكم الطلب</h2>
+  <pre id="msg"></pre>
+  <div class="acts"><a class="btn" id="send" target="_blank" rel="noopener">أرسله على واتساب</a><button type="button" class="btn line" id="back">أعدّل</button></div>
+</div></dialog>
+
+<script src="assets/data.js"></script>
+<script src="assets/glass.js"></script>
+<script src="assets/ask.js"></script>
+</body>
+</html>
