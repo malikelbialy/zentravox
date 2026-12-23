@@ -59,10 +59,10 @@ h1, h2 { font: 800 1em/1.22 var(--display); text-wrap: balance; }
 .strip { position: relative; display: block; height: 31vw; min-height: 130px; overflow: hidden; cursor: pointer; transform: skewY(-7deg); transition: height .45s cubic-bezier(.3, 0, .2, 1), min-height .45s cubic-bezier(.3, 0, .2, 1); }
 .strip.on { height: 62vw; }
 .strip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.strip img { width: 100%; height: 100%; object-fit: cover; transform: skewY(7deg) scale(1.42); filter: grayscale(1) brightness(.5); transition: filter .35s; }
+.strip img { position: absolute; inset: -6.4vw 0 auto; width: 100%; height: calc(100% + 12.8vw); object-fit: cover; transform: skewY(7deg); filter: grayscale(1) brightness(.5); transition: filter .35s; }
 .strip.on img { filter: none; }
 .strip:hover:not(.on) img { filter: grayscale(1) brightness(.75); }
-.strip span { position: absolute; right: var(--gutter); bottom: 14px; font: 800 clamp(30px, 4.4vw, 68px)/1.3 var(--display); }
+.strip span { position: absolute; right: var(--gutter); bottom: 14px; font: 800 clamp(30px, 3.2vw, 50px)/1.3 var(--display); }
 .strip.on span { padding: 0 18px 4px; margin-right: -18px; background: #fff; color: #000; }
 .strip:has(:focus-visible) { outline: 4px solid #fff; outline-offset: 3px; }
 .jobs { padding: 60px var(--gutter) 0; }
@@ -136,12 +136,12 @@ dialog pre { margin: 20px 0 24px; padding: 18px 20px; border-radius: 4px 16px 16
   .hero-copy { width: 47vw; padding: 120px var(--gutter) clamp(44px, 8vh, 90px) 0; }
   .hero h1 { font-size: clamp(56px, 6.5vw, 122px); line-height: 1.16; }
   .hero-copy p { max-width: 21.5em; margin: 18px 0 28px; font-size: clamp(18px, 1.5vw, 22px); }
-  .strips { display: flex; gap: 14px; height: clamp(380px, 66svh, 720px); margin: 54px 0 0; }
+  .strips { --h: clamp(380px, 66svh, 720px); display: flex; gap: 14px; height: var(--h); margin: 54px 0 0; padding-inline: calc(var(--h) * .134); }
   .strip, .strip.on { flex: 1 1 0; height: auto; min-height: 0; transform: skewX(-15deg); transition: flex-grow .5s cubic-bezier(.3, 0, .2, 1); }
   .strip.on { flex-grow: 2.3; }
-  .strip img { transform: skewX(15deg) scale(1.5); }
+  .strip img { inset: 0 auto 0 calc(var(--h) * -.14); width: calc(100% + var(--h) * .28); height: 100%; transform: skewX(15deg); }
   .strip span { right: auto; left: 50%; bottom: 30px; transform: translateX(-50%) skewX(15deg); white-space: nowrap; }
-  .strip.on span { margin: 0; padding: 0 26px 6px; }
+  .strip.on span { margin: 0; padding: 0 26px 6px; font-size: clamp(36px, 4.4vw, 68px); }
   .jobs { padding-top: 54px; }
   #jobs { grid-template-columns: repeat(3, 1fr); gap: 0 4vw; }
   .handover img { height: 100svh; min-height: 640px; object-position: 50% 50%; }

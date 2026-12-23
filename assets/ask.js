@@ -11,7 +11,6 @@ $('strips').innerHTML = Object.entries(KINDS).map(([k, v]) => `<label class="str
 $('strips').addEventListener('change', e => { ask.kind = e.target.value; ask.place = ''; ask.jobs = new Set([...ask.jobs].filter(j => KINDS[ask.kind].jobs.includes(j))); if (!ask.jobs.size) ask.jobs.add(KINDS[ask.kind].jobs[0]); draw(); });
 $('jobs').addEventListener('change', e => { ask.jobs[e.target.checked ? 'add' : 'delete'](e.target.value); draw(true); });
 $('handBtn').addEventListener('click', () => {
-  if (!KINDS[ask.kind].jobs.includes(FINISH)) { ask.kind = 'building'; ask.place = ''; ask.jobs = new Set(); }
   ask.jobs.add(FINISH); draw(); $('ask').scrollIntoView();
 });
 
@@ -19,7 +18,7 @@ $('handBtn').addEventListener('click', () => {
 function fill(slot, options, value, text) {
   const s = slot.querySelector('select'); s.innerHTML = options.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); s.value = value; slot.querySelector('b').textContent = text;
 }
-const jobWords = () => { const j = [...ask.jobs]; return j.length > 2 ? `${j[0]} و${j.length - 1} غيرها` : j.join(' و') || 'اختر الخدمة'; };
+const jobWords = () => { const j = [...ask.jobs], more = j.length - 1; return more > 1 ? `${j[0]} ${more === 2 ? 'وخدمتين' : `و${more} خدمات`} غيرها` : j.join(' و') || 'اختر الخدمة'; };
 const spread = v => Math.round(50 * 100 ** (v / 100) / 10) * 10, unspread = a => Math.log(Math.min(5000, Math.max(50, a)) / 50) / Math.log(100) * 100; // 50 to 5000 on a log scale
 function draw(keepJobs) {
   const k = KINDS[ask.kind], list = times(ask.day); if (!ask.place) ask.place = k.places[0]; if (!list.some(t => t[1] === ask.time)) ask.time = list[0][1];
@@ -32,7 +31,6 @@ function draw(keepJobs) {
   fill($('s-hood'), [['', 'اختر الحي'], ...SHOP.hoods.map(h => [h, h]), ['*', 'حي ثاني']], ask.hood, ask.hood === '*' ? 'حي' : ask.hood ? `حي ${ask.hood}` : 'أي حي؟');
   $('hoodOther').hidden = ask.hood !== '*'; $('s-hood').classList.toggle('empty', !ask.hood);
   $('picked').textContent = jobWords(); $('picked').classList.toggle('empty', !ask.jobs.size);
-  $('sum').textContent = ask.jobs.size ? `${[...ask.jobs].join('، ')}.` : '';
   $('range').style.setProperty('--at', $('range').value + '%');
   const has = [...ask.jobs].includes(FINISH); $('handBtn').textContent = has ? 'انضاف لطلبك' : 'ضيفه لطلبي'; $('handBtn').setAttribute('aria-pressed', has);
 }
