@@ -112,6 +112,6 @@
   const font = document.fonts ? Promise.race([document.fonts.load('200 80px "Playpen Sans Arabic"', WORD), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
   font.catch(() => {}).then(() => {
     seen = innerWidth; lay(); pane.classList.add('ready');
-    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (-.06 + .62 * t), H * (1.08 - .62 * t * W / H * .9)], 900); }, 1300); // one pull at the angle of their card
+    if (!calm) setTimeout(() => { if (!started && scrollY < H * .4) show(t => [W * (-.08 + .9 * t), H * (W / H > 1 ? 1.2 - .62 * t : .98 - .3 * t)], 900); }, 1300); // one pull at the angle of their card
   });
 })();
