@@ -139,7 +139,7 @@ dialog pre { margin: 20px 0 24px; padding: 18px 20px; border-radius: 4px 16px 16
   .strips { --h: clamp(380px, 66svh, 720px); display: flex; gap: 14px; height: var(--h); margin: 54px 0 0; padding-inline: calc(var(--h) * .134); }
   .strip, .strip.on { flex: 1 1 0; height: auto; min-height: 0; transform: skewX(-15deg); transition: flex-grow .5s cubic-bezier(.3, 0, .2, 1); }
   .strip.on { flex-grow: 2.3; }
-  .strip img { inset: 0 auto 0 calc(var(--h) * -.14); width: calc(100% + var(--h) * .28); height: 100%; transform: skewX(15deg); }
+  .strip img { inset: 0 auto 0 calc(var(--h) * -.14); width: calc(100% + var(--h) * .28); max-width: none; height: 100%; transform: skewX(15deg); }
   .strip span { right: auto; left: 50%; bottom: 30px; transform: translateX(-50%) skewX(15deg); white-space: nowrap; }
   .strip.on span { margin: 0; padding: 0 26px 6px; font-size: clamp(36px, 4.4vw, 68px); }
   .jobs { padding-top: 54px; }
